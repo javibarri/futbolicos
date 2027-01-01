@@ -1,0 +1,207 @@
+2027-01-01|premier|21:00|Leeds|Everton|DAZN|top
+2027-01-02|laliga|14:00|Rayo Vallecano|Atlético de Madrid|DAZN LaLiga
+2027-01-02|laliga|16:15|Levante|Valencia|DAZN LaLiga
+2027-01-02|laliga|18:30|Real Sociedad|Osasuna|M+ LaLiga
+2027-01-02|laliga|21:00|Espanyol|Barcelona|DAZN LaLiga|top
+2027-01-03|laliga|14:00|Villarreal|Sevilla|M+ LaLiga
+2027-01-03|laliga|16:15|Real Madrid|Getafe|Movistar Plus+,M+ LaLiga,Orange TV|top
+2027-01-03|laliga|18:30|Málaga|Elche|DAZN LaLiga
+2027-01-03|laliga|18:30|Racing|Athletic Club|DAZN gratis,M+ LaLiga
+2027-01-03|laliga|21:00|Celta|Deportivo|M+ LaLiga
+2027-01-04|laliga|21:00|Betis|Alavés|DAZN LaLiga|top
+2027-01-08|laliga|21:00|Elche|Getafe|M+ LaLiga|top
+2027-01-09|laliga|14:00|Atlético de Madrid|Racing|M+ LaLiga
+2027-01-09|laliga|16:15|Deportivo|Rayo Vallecano|DAZN LaLiga
+2027-01-09|laliga|21:00|Real Madrid|Levante|DAZN LaLiga|top
+2027-01-10|laliga|14:00|Alavés|Real Sociedad|DAZN LaLiga
+2027-01-10|laliga|16:15|Valencia|Málaga|DAZN LaLiga 2
+2027-01-10|laliga|16:15|Espanyol|Betis|M+ LaLiga
+2027-01-10|laliga|18:30|Athletic Club|Villarreal|DAZN LaLiga
+2027-01-10|laliga|21:00|Osasuna|Barcelona|Movistar Plus+,M+ LaLiga,Orange TV|top
+2027-01-11|laliga|21:00|Sevilla|Celta|M+ LaLiga|top
+2027-01-15|laliga|21:00|Levante|Espanyol|DAZN LaLiga|top
+2027-01-16|laliga|14:00|Villarreal|Alavés|M+ LaLiga
+2027-01-16|laliga|16:15|Atlético de Madrid|Real Sociedad|DAZN LaLiga
+2027-01-16|laliga|18:30|Betis|Deportivo|Movistar Plus+,M+ LaLiga,Orange TV
+2027-01-16|laliga|21:00|Málaga|Real Madrid|DAZN LaLiga|top
+2027-01-17|laliga|14:00|Getafe|Athletic Club|DAZN LaLiga
+2027-01-17|laliga|16:15|Barcelona|Elche|M+ LaLiga|top
+2027-01-17|laliga|18:30|Rayo Vallecano|Sevilla|M+ LaLiga,DAZN
+2027-01-17|laliga|21:00|Celta|Valencia|M+ LaLiga
+2027-01-18|laliga|21:00|Racing|Osasuna|DAZN LaLiga|top
+2027-01-02|segunda|14:00|Eibar|Real Sociedad B|LaLiga TV Hypermotion,DAZN
+2027-01-02|segunda|16:15|Girona|Sabadell|LaLiga TV Hypermotion,DAZN
+2027-01-02|segunda|18:30|Valladolid|Burgos|LaLiga TV Hypermotion,DAZN
+2027-01-02|segunda|21:00|Granada|Almería|LaLiga TV Hypermotion,DAZN,Orange TV
+2027-01-03|segunda|14:00|Córdoba|Andorra|LaLiga TV Hypermotion,DAZN
+2027-01-03|segunda|16:15|Cádiz|Albacete|LaLiga TV Hypermotion,DAZN
+2027-01-03|segunda|18:30|Las Palmas|Tenerife|LaLiga TV Hypermotion,DAZN,TV Canaria
+2027-01-03|segunda|18:30|Oviedo|Castellón|LaLiga TV Hypermotion,DAZN,Orange TV
+2027-01-03|segunda|21:00|Mallorca|Sporting|LaLiga TV Hypermotion,DAZN,Orange TV
+2027-01-04|segunda|19:00|Leganés|Celta B|LaLiga TV Hypermotion
+2027-01-04|segunda|21:00|Eldense|Ceuta|LaLiga TV Hypermotion
+2027-01-08|segunda|20:30|Sabadell|Valladolid|LaLiga TV Hypermotion,Orange TV
+2027-01-09|segunda|14:00|Celta B|Granada|LaLiga TV Hypermotion,TVG
+2027-01-09|segunda|16:15|Albacete|Andorra|LaLiga TV Hypermotion
+2027-01-09|segunda|18:30|Mallorca|Oviedo|LaLiga TV Hypermotion,Orange TV
+2027-01-09|segunda|18:30|Almería|Las Palmas|LaLiga TV Hypermotion
+2027-01-09|segunda|21:00|Ceuta|Girona|LaLiga TV Hypermotion
+2027-01-10|segunda|14:00|Tenerife|Burgos|LaLiga TV Hypermotion
+2027-01-10|segunda|16:15|Leganés|Eibar|LaLiga TV Hypermotion
+2027-01-10|segunda|18:30|Sporting|Córdoba|LaLiga TV Hypermotion
+2027-01-10|segunda|21:00|Castellón|Cádiz|LaLiga TV Hypermotion,Orange TV
+2027-01-11|segunda|20:30|Real Sociedad B|Eldense|LaLiga TV Hypermotion
+2027-01-05|copa|21:00|Rayo Majadahonda|Atlético de Madrid|Movistar Plus+|top
+2027-01-06|copa|16:30|Antequera|Real Sociedad|Movistar Plus+
+2027-01-06|copa|18:45|Athletic Club|Deportivo|Movistar Plus+
+2027-01-06|copa|21:00|Europa|Real Madrid|La 1,RTVE Play,TV3|top
+2027-01-07|copa|19:00|Castellón|Betis|Movistar Plus+
+2027-01-07|copa|20:00|Tenerife|Sevilla|Movistar Plus+
+2027-01-07|copa|21:00|Valencia|Alavés|Movistar Plus+
+2027-01-07|copa|21:00|Sporting|Barcelona|Movistar Plus+,M+ LaLiga,Orange TV|top
+2027-02-02|supercopa|20:00|Barcelona|Atlético de Madrid||top
+2027-02-03|supercopa|20:00|Real Sociedad|Real Madrid||top
+2027-01-02|premier|13:30|Brighton|Manchester United|DAZN,Movistar Plus+
+2027-01-02|premier|16:00|Liverpool|Coventry|DAZN
+2027-01-02|premier|16:00|Nottingham Forest|Fulham|DAZN
+2027-01-02|premier|16:00|Sunderland|Hull City|DAZN
+2027-01-02|premier|16:00|Arsenal|Ipswich|DAZN
+2027-01-02|premier|16:00|Brentford|Crystal Palace|DAZN
+2027-01-02|premier|18:30|Bournemouth|Aston Villa|DAZN
+2027-01-03|premier|15:00|Chelsea|Newcastle|DAZN
+2027-01-03|premier|17:30|Manchester City|Tottenham|DAZN,Movistar Plus+
+2027-01-05|premier|20:30|Everton|Aston Villa|DAZN
+2027-01-05|premier|20:30|Arsenal|Brentford|DAZN
+2027-01-05|premier|20:30|Brighton|Bournemouth|DAZN
+2027-01-05|premier|20:30|Nottingham Forest|Hull City|DAZN
+2027-01-05|premier|21:15|Sunderland|Liverpool|DAZN,Movistar Plus+
+2027-01-06|premier|20:30|Ipswich|Coventry|DAZN
+2027-01-06|premier|20:30|Crystal Palace|Chelsea|DAZN
+2027-01-06|premier|20:30|Fulham|Tottenham|DAZN
+2027-01-06|premier|21:15|Leeds|Manchester City|DAZN
+2027-01-07|premier|21:00|Manchester United|Newcastle|DAZN
+2027-01-16|premier|13:30|Coventry|Everton|DAZN
+2027-01-16|premier|16:00|Newcastle|Fulham|DAZN
+2027-01-16|premier|16:00|Manchester City|Nottingham Forest|DAZN
+2027-01-16|premier|16:00|Liverpool|Crystal Palace|DAZN
+2027-01-16|premier|16:00|Hull City|Arsenal|DAZN
+2027-01-16|premier|16:00|Chelsea|Sunderland|DAZN
+2027-01-16|premier|18:30|Aston Villa|Manchester United|DAZN
+2027-01-17|premier|15:00|Bournemouth|Ipswich|DAZN
+2027-01-17|premier|17:30|Tottenham|Leeds|DAZN
+2027-01-18|premier|21:00|Brentford|Brighton|DAZN
+2027-01-02|seriea|12:30|Cagliari|Genoa|DAZN
+2027-01-02|seriea|15:00|Torino|Venezia|DAZN
+2027-01-02|seriea|15:00|Fiorentina|Lazio|DAZN
+2027-01-02|seriea|18:00|Roma|Frosinone|DAZN
+2027-01-02|seriea|20:45|Monza|Milan|DAZN,Movistar Plus+
+2027-01-03|seriea|12:30|Inter|Sassuolo|DAZN,Movistar Plus+,Orange TV
+2027-01-03|seriea|15:00|Como|Lecce|DAZN
+2027-01-03|seriea|15:00|Udinese|Atalanta|DAZN
+2027-01-03|seriea|18:00|Parma|Nápoles|DAZN
+2027-01-03|seriea|20:45|Bolonia|Juventus|DAZN
+2027-01-05|seriea|18:30|Genoa|Monza|DAZN
+2027-01-05|seriea|18:30|Venezia|Roma|DAZN
+2027-01-05|seriea|20:45|Milan|Fiorentina|DAZN
+2027-01-06|seriea|12:30|Juventus|Torino|DAZN
+2027-01-06|seriea|15:00|Lecce|Parma|DAZN
+2027-01-06|seriea|15:00|Frosinone|Bolonia|DAZN
+2027-01-06|seriea|18:00|Atalanta|Como|DAZN
+2027-01-06|seriea|20:45|Lazio|Inter|DAZN
+2027-01-07|seriea|18:30|Sassuolo|Udinese|DAZN
+2027-01-07|seriea|20:45|Nápoles|Cagliari|DAZN
+2027-01-09|seriea|15:00|Monza|Frosinone|DAZN
+2027-01-09|seriea|18:00|Roma|Milan|DAZN
+2027-01-09|seriea|20:45|Bolonia|Genoa|DAZN
+2027-01-10|seriea|12:30|Como|Lazio|DAZN
+2027-01-10|seriea|15:00|Fiorentina|Lecce|DAZN
+2027-01-10|seriea|15:00|Parma|Venezia|DAZN
+2027-01-10|seriea|18:00|Torino|Atalanta|DAZN
+2027-01-10|seriea|20:45|Inter|Juventus|DAZN
+2027-01-11|seriea|18:30|Cagliari|Sassuolo|DAZN
+2027-01-11|seriea|20:45|Udinese|Nápoles|DAZN
+2027-01-15|seriea|18:30|Parma|Inter|DAZN
+2027-01-15|seriea|20:45|Atalanta|Roma|DAZN
+2027-01-16|seriea|15:00|Cagliari|Como|DAZN
+2027-01-16|seriea|18:00|Lazio|Bolonia|DAZN
+2027-01-16|seriea|20:45|Nápoles|Fiorentina|DAZN
+2027-01-17|seriea|12:30|Lecce|Udinese|DAZN
+2027-01-17|seriea|15:00|Sassuolo|Monza|DAZN
+2027-01-17|seriea|18:30|Milan|Torino|DAZN
+2027-01-17|seriea|20:45|Juventus|Genoa|DAZN
+2027-01-18|seriea|20:45|Venezia|Frosinone|DAZN
+2027-01-08|bundesliga|20:30|Borussia Dortmund|Mainz|DAZN
+2027-01-09|bundesliga|15:30|Stuttgart|Augsburgo|DAZN
+2027-01-09|bundesliga|15:30|Eintracht|Schalke 04|DAZN
+2027-01-09|bundesliga|15:30|Hoffenheim|Elversberg|DAZN
+2027-01-09|bundesliga|15:30|Colonia|Friburgo|DAZN
+2027-01-09|bundesliga|15:30|Paderborn|RB Leipzig|DAZN
+2027-01-09|bundesliga|18:30|Gladbach|Bayern|DAZN
+2027-01-10|bundesliga|15:30|Werder Bremen|Union Berlín|DAZN
+2027-01-10|bundesliga|17:30|Hamburgo|Bayer Leverkusen|DAZN
+2027-01-12|bundesliga|18:30|RB Leipzig|Stuttgart|DAZN
+2027-01-12|bundesliga|20:30|Mainz|Hoffenheim|DAZN
+2027-01-12|bundesliga|20:30|Augsburgo|Gladbach|DAZN
+2027-01-12|bundesliga|20:30|Colonia|Borussia Dortmund|DAZN|top
+2027-01-13|bundesliga|18:30|Elversberg|Eintracht|DAZN
+2027-01-13|bundesliga|20:30|Union Berlín|Paderborn|DAZN
+2027-01-13|bundesliga|20:30|Bayern|Bayer Leverkusen|DAZN|top
+2027-01-13|bundesliga|20:30|Friburgo|Hamburgo|DAZN
+2027-01-14|bundesliga|20:30|Schalke 04|Werder Bremen|DAZN|top
+2027-01-15|bundesliga|20:30|Stuttgart|Mainz|DAZN
+2027-01-16|bundesliga|15:30|Borussia Dortmund|Friburgo|DAZN
+2027-01-16|bundesliga|15:30|Hoffenheim|RB Leipzig|DAZN
+2027-01-16|bundesliga|15:30|Hamburgo|Augsburgo|DAZN
+2027-01-16|bundesliga|15:30|Paderborn|Colonia|DAZN
+2027-01-16|bundesliga|15:30|Gladbach|Union Berlín|DAZN
+2027-01-16|bundesliga|18:30|Eintracht|Bayern|DAZN
+2027-01-17|bundesliga|15:30|Werder Bremen|Elversberg|DAZN
+2027-01-17|bundesliga|17:30|Bayer Leverkusen|Schalke 04|DAZN
+2027-01-02|ligue1|17:00|Brest|Marsella|DAZN
+2027-01-02|ligue1|21:00|Mónaco|Niza|DAZN
+2027-01-02|ligue1|21:00|Troyes|Rennes|DAZN
+2027-01-02|ligue1|21:00|Lorient|Auxerre|DAZN
+2027-01-02|ligue1|21:00|Toulouse|Angers|DAZN
+2027-01-03|ligue1|15:00|Le Mans|Lyon|DAZN
+2027-01-03|ligue1|17:15|Lille|Estrasburgo|DAZN
+2027-01-03|ligue1|17:15|París FC|Le Havre|DAZN
+2027-01-03|ligue1|20:45|Lens|PSG|DAZN,M+ Vamos
+2027-01-19|champions|18:45|Galatasaray|Feyenoord|
+2027-01-19|champions|18:45|Bodø/Glimt|Atlético de Madrid|
+2027-01-19|champions|21:00|Inter|Liverpool|
+2027-01-19|champions|21:00|Real Madrid|LASK||top
+2027-01-19|champions|21:00|Aston Villa|Borussia Dortmund|
+2027-01-19|champions|21:00|Stuttgart|Brujas|
+2027-01-19|champions|21:00|Oporto|Slavia Praga|
+2027-01-19|champions|21:00|Lille|Slovan Bratislava|
+2027-01-19|champions|21:00|AEK Atenas|Roma|
+2027-01-20|champions|18:45|Fenerbahçe|Villarreal|
+2027-01-20|champions|18:45|Sabah|Nápoles|
+2027-01-20|champions|21:00|Betis|Arsenal|
+2027-01-20|champions|21:00|Manchester United|Bayern|
+2027-01-20|champions|21:00|Sporting CP|Barcelona||top
+2027-01-20|champions|21:00|Lens|Manchester City|
+2027-01-20|champions|21:00|RB Leipzig|Shakhtar|
+2027-01-20|champions|21:00|Como|PSG|
+2027-01-20|champions|21:00|Viking|PSV|
+2027-01-15|segunda|20:30|Cádiz|Mallorca|LaLiga TV Hypermotion|
+2027-01-16|segunda|14:00|Valladolid|Ceuta|LaLiga TV Hypermotion|
+2027-01-16|segunda|16:15|Córdoba|Sabadell|LaLiga TV Hypermotion|
+2027-01-16|segunda|18:30|Las Palmas|Girona|LaLiga TV Hypermotion|
+2027-01-16|segunda|21:00|Eldense|Albacete|LaLiga TV Hypermotion|
+2026-12-29|premier|20:30|Hull City|Leeds|DAZN|
+2026-12-29|premier|20:30|Tottenham|Brighton|DAZN|
+2026-12-29|premier|21:15|Everton|Manchester City|DAZN|
+2026-12-30|premier|20:30|Coventry|Brentford|DAZN|
+2026-12-30|premier|20:30|Crystal Palace|Bournemouth|DAZN|
+2026-12-30|premier|20:30|Fulham|Arsenal|DAZN|
+2026-12-30|premier|20:30|Manchester United|Sunderland|DAZN|
+2026-12-30|premier|20:30|Newcastle|Nottingham Forest|DAZN|
+2026-12-30|premier|21:15|Aston Villa|Liverpool|DAZN|
+2026-12-30|premier|21:15|Ipswich|Chelsea|DAZN|
+2027-01-15|ligue1|20:45|Marsella|Lille|DAZN|
+2027-01-16|ligue1|17:15|Angers|PSG|DAZN|
+2027-01-16|ligue1|20:45|Auxerre|Troyes|DAZN|
+2027-01-16|ligue1|20:45|Niza|Le Havre|DAZN|
+2027-01-16|ligue1|20:45|Rennes|Lens|DAZN|
+2027-01-16|ligue1|20:45|Estrasburgo|Le Mans|DAZN|
