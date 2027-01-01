@@ -52,6 +52,10 @@ for k,lg,a,b,tv,ex in rows:
     elif lo<=k<=hi:print('SIN FICHA ESPN',lg,a,b,k)
     out.append(m)
 out.sort(key=lambda m:m['k'])
+ids={m[s]:m['i'+s] for m in out if 'ia' in m for s in'ab'}
+for m in out:
+    for s in'ab':
+        if 'i'+s not in m and m[s] in ids:m['i'+s]=ids[m[s]]
 open('data.json','w',encoding='utf8').write('{"updated":"%s","matches":[\n'%now.isoformat(timespec='minutes')+',\n'.join(json.dumps(m,ensure_ascii=False,separators=(',',':')) for m in out)+'\n]}\n')
 S={}
 for lg,s in L.items():
