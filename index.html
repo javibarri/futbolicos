@@ -87,7 +87,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 <main class="w" id="list"><p class="none">Cargando partidos…</p></main>
 <main class="w" id="tab" hidden><div id="tl" class="scroll" role="group" aria-label="Competición"></div><h2 class="day" id="tt"></h2><div id="tb"></div></main>
 <div id="toast" role="status" hidden></div>
-<footer><div class="w"><p id="upd"></p><p>Hora peninsular española (en Canarias, una menos). Los horarios y canales pueden cambiar a última hora. <span id="how">«En juego» se calcula por la hora de inicio; los resultados se añaden después de cada jornada.</span></p><p>Canales de guías de televisión públicas; resultados de ESPN. Web independiente, sin relación con clubes, ligas ni cadenas.</p></div></footer>
+<footer><div class="w"><p id="upd"></p><p>Hora peninsular española (en Canarias, una menos). Los horarios y canales pueden cambiar a última hora. <span id="how">«En juego» se calcula por la hora de inicio; los resultados se añaden después de cada jornada.</span></p><p>Canales de guías de televisión públicas; resultados de ESPN. Web independiente, sin relación con clubes, ligas ni cadenas. Contamos las visitas con Cloudflare Web Analytics, sin cookies.</p></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -221,4 +221,5 @@ fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.
  live();setInterval(()=>{const t=key(new Date());if(t!=today){today=t;day='';draw()}else if(!$('#q').value)list()},6e4);
 }).catch(()=>{$('#list').innerHTML='<p class="none">No se han podido cargar los partidos. Recarga la página en un momento.</p>'});
 }
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9bbe2fc17e8544f6a9115fd8f81decb7"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
