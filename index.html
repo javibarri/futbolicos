@@ -4,6 +4,13 @@
 <title>Futbolicos</title>
 <script>if(/\.github\.io$/.test(location.hostname))location.replace('https://futbolicos.futbolhoy.workers.dev/'+location.hash)</script>
 <meta name="claude:search" content="Agenda de partidos de fútbol con hora y canal de televisión en España. Se elige el día, se filtra por liga o por canal y se busca un equipo. Cabecera roja, partido destacado con los escudos de los equipos, clasificaciones de las ligas y la Champions, resultados y goleadores y lista por competición. También: guía de fútbol en la tele, horarios de partidos, dónde ver el fútbol.">
+<meta name="description" content="Partidos de fútbol de hoy y de los próximos días: hora, canal de televisión en España, resultados, goles y clasificaciones.">
+<link rel="canonical" href="https://futbolicos.futbolhoy.workers.dev/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Futbolicos"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Futbolicos: qué partidos hay y dónde verlos"><meta property="og:description" content="Hora, canal de televisión, resultados y clasificaciones.">
+<meta property="og:url" content="https://futbolicos.futbolhoy.workers.dev/"><meta property="og:image" content="https://futbolicos.futbolhoy.workers.dev/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Futbolicos: qué partidos hay y dónde verlos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23d10a1e'/%3E%3Cpath d='M10 6h14v5H16v4h7v5h-7v7h-6z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141212);--ink:light-dark(#161313,#f6f2f1);--mut:light-dark(#625b5a,#b3a9a7);--line:light-dark(#e4dfde,#373130);--soft:light-dark(#f4f1f0,#221e1d);--red:light-dark(#d10a1e,#b00a1b);--hot:light-dark(#c2091c,#ff7480);--free:#ffd52e}
@@ -51,7 +58,7 @@ h1{font-size:34px;font-weight:900}
 #ch{flex:none;height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:0 8px;max-width:190px}
 .day{font-size:30px;margin:28px 0 4px}
 h3{font-size:20px;color:var(--hot);padding:20px 0 8px;border-bottom:2px solid currentColor}
-.m{display:grid;grid-template-columns:72px minmax(0,1.5fr) minmax(0,1fr);gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.m{display:grid;grid-template-columns:72px minmax(0,1.5fr) minmax(0,1fr) 44px;scroll-margin:80px;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .m time,.m .sc{font-stretch:75%;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}
 .st{display:block;font-size:13px;color:var(--mut)}.st.live{color:var(--hot);font-weight:700}
 .t{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;line-height:1.3}
@@ -60,13 +67,17 @@ h3{font-size:20px;color:var(--hot);padding:20px 0 8px;border-bottom:2px solid cu
 #tl{gap:8px;padding:16px 3px 3px}
 #tab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#tab th{font-size:14px;color:var(--mut);font-weight:600}#tab th,#tab td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}#tab th:nth-child(2),#tab td:nth-child(2){text-align:left;width:60%}#tab td:nth-child(2)>div{display:flex;align-items:center;gap:10px;font-weight:600}#tab td:first-child{width:42px;font-weight:700}#tab .pt{font-size:20px;font-weight:800;font-stretch:75%}
 .z{display:inline-grid;place-items:center;min-width:30px;height:28px;border-radius:3px}.z1{background:#1f55b5;color:#fff}.z2{background:#f5a11f;color:#161313}.z3{background:#15894b;color:#fff}.z4{background:#c2091c;color:#fff}.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px}.leg .z{min-width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+.sh{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:none;color:var(--mut)}.sh:hover{color:var(--ink)}.sh svg{width:20px;height:20px}
+#hero .sh{display:inline-flex;align-items:center;gap:8px;width:auto;margin-top:10px;padding:0 12px;color:#fff;font-weight:600}
+.m.hit{background:var(--soft);box-shadow:0 0 0 8px var(--soft)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#161313;color:#fff;border:1px solid #fff;border-radius:4px;padding:12px 18px;font-weight:600;max-width:90vw;z-index:9;overflow-wrap:anywhere}
 .none{padding:40px 0;color:var(--mut)}
 .none button{display:block;margin-top:12px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700}
 footer{margin-top:48px;background:#161313;color:#fff;padding:24px 0 32px;font-size:15px}
 footer p{max-width:70ch;margin:0 0 8px}
 @media(max-width:620px){.top{flex-wrap:wrap;gap:8px 16px}.views{order:3;flex:1 0 100%;margin:0 -12px -14px}#tab .x{display:none}#tab th,#tab td{padding-inline:4px}
 .filt .w{flex-wrap:wrap;gap:8px}#lg{flex:1 0 100%;flex-wrap:nowrap;margin-inline:-3px}#ch{max-width:none;width:100%}
-.m{grid-template-columns:58px minmax(0,1fr)}.m .tv{grid-column:2;justify-content:flex-start}.top h1{font-size:28px}}
+.m{grid-template-columns:58px minmax(0,1fr) 44px;column-gap:10px}.m .sh{grid-column:3;grid-row:1;margin-right:-10px}.m .tv{grid-column:2;justify-content:flex-start}.top h1{font-size:28px}}
 </style></head><body>
 <header><div class="w top"><h1>Futbolicos</h1><div class="views" role="group" aria-label="Sección"><button id="v-p" data-v="partidos">Partidos</button><button id="v-c" data-v="clasificaciones">Clasificaciones</button></div><input id="q" type="search" placeholder="Buscar equipo" aria-label="Buscar equipo"></div></header>
 <nav id="days" aria-label="Día"><div class="w scroll"></div></nav>
@@ -75,6 +86,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 <select id="ch" aria-label="Canal"><option value="">Todos los canales</option><option value="dazn">DAZN</option><option value="mov">Movistar</option><option value="hyp">LaLiga TV Hypermotion</option><option value="free">En abierto o gratis</option></select></div></div>
 <main class="w" id="list"><p class="none">Cargando partidos…</p></main>
 <main class="w" id="tab" hidden><div id="tl" class="scroll" role="group" aria-label="Competición"></div><h2 class="day" id="tt"></h2><div id="tb"></div></main>
+<div id="toast" role="status" hidden></div>
 <footer><div class="w"><p id="upd"></p><p>Hora peninsular española (en Canarias, una menos). Los horarios y canales pueden cambiar a última hora. <span id="how">«En juego» se calcula por la hora de inicio; los resultados se añaden después de cada jornada.</span></p><p>Canales de guías de televisión públicas; resultados de ESPN. Web independiente, sin relación con clubes, ligas ni cadenas.</p></div></footer>
 <script>
 {
@@ -115,9 +127,20 @@ const chan={'':()=>1,dazn:t=>/^DAZN/.test(t),mov:t=>/^(M\+|Movistar)/.test(t),hy
 const pass=m=>(!sel.size||sel.has(m.l))&&(!$('#ch').value||m.tv.some(chan[$('#ch').value]));
 const tv=m=>`<div class="tv">${m.tv.length?m.tv.map(t=>`<span${FREE.test(t)?' class="free"':''}>${esc(t)}</span>`).join(''):'<span class="no">Canal por confirmar</span>'}</div>`;
 const state=m=>{const n=Date.now()-m.d;return m.aplazado?'Aplazado':m.vivo?m.vivo:m.res?m.fin||'Final':n<0?(m.tbc?'Hora por confirmar':''):n<69e5?'En juego':'Terminado'};
+const SITE='https://futbolicos.futbolhoy.workers.dev/';
+const share=(m,t='')=>m.id?`<button class="sh" data-s="${esc(m.id)}" aria-label="Compartir ${esc(m.a)} - ${esc(m.b)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7L12 2.5l4.5 4.5M5 12v8h14v-8"/></svg>${t}</button>`:'';
+let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000)};
+async function send(m){const s=state(m),url=SITE+'#p-'+m.id,tv=m.tv.length?' en '+m.tv.slice(0,2).join(' y '):'';
+ const text=m.res?`${m.a} ${m.res.join('-')} ${m.b} (${m.vivo?'en juego, '+m.vivo:s.toLowerCase()}), ${L[m.l]}`:`${m.a} - ${m.b}, ${L[m.l]}. ${s=='Aplazado'?'Aplazado':title(m.day).replace(/^Hoy, /,'')+(m.tbc?'':' a las '+fh.format(m.d))+tv}`;
+ if(navigator.share)try{await navigator.share({text,url});return}catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(text+'\n'+url);toast('Copiado. Pégalo donde quieras compartirlo.')}catch{toast(url)}}
+// Enlace a un partido: #p-<id>
+function goTo(){const m=/^#p-\d+$/.test(location.hash)&&data.find(x=>'#p-'+x.id==location.hash);if(!m)return;
+ day=m.day;sel.clear();$('#ch').value='';$('#q').value='';draw();$('#days [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});
+ const e=document.getElementById('p-'+m.id);if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}else scrollTo(0,0)}
 const isLive=m=>!!m.vivo||state(m)=='En juego';
 const gol=(m,s)=>{const g=(m.g||[]).filter(x=>x[2]==s);return g.length?`<div class="g">${esc(g.map(x=>`${x[1]} ${x[0]}${x[3]?` (${x[3]})`:''}`.trim()).join(', '))}</div>`:''};
-const row=m=>{const s=state(m),r=m.res||['',''];return`<article class="m"><div><time datetime="${esc(m.k)}">${fh.format(m.d)}</time>${s?`<span class="st${isLive(m)?' live':''}">${s}</span>`:''}</div><div><div class="t">${crest(m.a,m.ia,60)}<span>${esc(m.a)}</span><b>${esc(r[0])}</b></div>${gol(m,0)}<div class="t">${crest(m.b,m.ib,60)}<span>${esc(m.b)}</span><b>${esc(r[1])}</b></div>${gol(m,1)}</div>${tv(m)}</article>`};
+const row=m=>{const s=state(m),r=m.res||['',''];return`<article class="m"${m.id?` id="p-${esc(m.id)}"`:''}><div><time datetime="${esc(m.k)}">${fh.format(m.d)}</time>${s?`<span class="st${isLive(m)?' live':''}">${s}</span>`:''}</div><div><div class="t">${crest(m.a,m.ia,60)}<span>${esc(m.a)}</span><b>${esc(r[0])}</b></div>${gol(m,0)}<div class="t">${crest(m.b,m.ib,60)}<span>${esc(m.b)}</span><b>${esc(r[1])}</b></div>${gol(m,1)}</div>${tv(m)}${share(m)}</article>`};
 const title=k=>{const t=cap(F({weekday:'long',day:'numeric',month:'long'}).format(noon(k)));return k==today?'Hoy, '+t.toLowerCase():t};
 const block=(k,ms)=>`<h2 class="day">${title(k)}</h2>`+LK.map(l=>{const x=ms.filter(m=>m.l==l);return x.length?`<section><h3>${L[l]}</h3>${x.map(row).join('')}</section>`:''}).join('');
 const tick=()=>{const e=$('#cd');if(!e||!hero)return;const s=state(hero),n=Math.ceil((hero.d-Date.now())/6e4);
@@ -134,13 +157,14 @@ function list(){
   $('#list').innerHTML=r.length?ks.map(k=>block(k,r.filter(m=>m.day==k))).join(''):empty('No hay próximos partidos de ese equipo con estos filtros.');return}
  const ms=ok.filter(m=>m.day==day),next=ok.find(m=>m.day>day)?.day;
  hero=ms.find(m=>m.top)||[...ms].sort((a,b)=>LK.indexOf(a.l)-LK.indexOf(b.l)||b.d-a.d)[0]||null;
- $('#hero').innerHTML=hero?`<div class="w"><div>${L[hero.l]}: <span id="cd"></span></div><div class="vs"><div>${crest(hero.a,hero.ia,300)}<h2>${esc(hero.a)}</h2>${gol(hero,0)}</div><div class="ko cond">${hero.res?esc(hero.res.join('-')):fh.format(hero.d)}</div><div>${crest(hero.b,hero.ib,300)}<h2>${esc(hero.b)}</h2>${gol(hero,1)}</div></div>${tv(hero)}</div>`:'';
+ $('#hero').innerHTML=hero?`<div class="w"><div>${L[hero.l]}: <span id="cd"></span></div><div class="vs"><div>${crest(hero.a,hero.ia,300)}<h2>${esc(hero.a)}</h2>${gol(hero,0)}</div><div class="ko cond">${hero.res?esc(hero.res.join('-')):fh.format(hero.d)}</div><div>${crest(hero.b,hero.ib,300)}<h2>${esc(hero.b)}</h2>${gol(hero,1)}</div></div>${tv(hero)}${share(hero,'Compartir')}</div>`:'';
  tick();
  let h=ms.length>1?block(day,ms):ms.length?'':empty(`No hay partidos el ${title(day).toLowerCase()} con estos filtros.`);
  if(next&&ms.length<5)h+=block(next,ok.filter(m=>m.day==next));
  $('#list').innerHTML=h}
 const empty=t=>`<div class="none">${esc(t)}<button id="clr">Quitar filtros</button></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s){const m=data.find(x=>x.id==b.dataset.s);if(m)send(m);return}
  if(b.dataset.v){location.hash=b.dataset.v;view();return}
  if(b.dataset.t){tl=b.dataset.t;try{localStorage.futbolicosTabla=tl}catch{}const s=$('#tl').scrollLeft;loadTable();$('#tl').scrollLeft=s;document.getElementById('t-'+tl).focus({preventScroll:true});return}
  if(b.dataset.k){day=b.dataset.k;$('#q').value=''}
@@ -170,7 +194,7 @@ async function loadTable(){
   if(r.length){(T??={})[l]=r;if(l==tl)table()}}catch{}}
 function view(){const c=location.hash=='#clasificaciones';for(const i of['#days','#hero','#filt','#list','#q'])$(i).hidden=c;$('#tab').hidden=!c;
  $('#v-p').setAttribute('aria-pressed',!c);$('#v-c').setAttribute('aria-pressed',c);if(c)loadTable()}
-addEventListener('hashchange',view);setInterval(()=>{if(location.hash=='#clasificaciones'&&!document.hidden)loadTable()},6e4);
+addEventListener('hashchange',()=>{view();goTo()});setInterval(()=>{if(location.hash=='#clasificaciones'&&!document.hidden)loadTable()},6e4);
 // Marcador en directo: pide a ESPN solo las ligas con partidos en marcha. Donde la página no pueda conectar, se queda con data.json.
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/',SL={laliga:'esp.1',segunda:'esp.2',copa:'esp.copa_del_rey',supercopa:'esp.super_cup',champions:'uefa.champions',premier:'eng.1',seriea:'ita.1',bundesliga:'ger.1',ligue1:'fra.1'};
 let fails=0;view();
@@ -193,7 +217,7 @@ async function live(){
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  data=j.matches.map(m=>{const d=new Date(m.k);return{...m,d,day:key(d)}});today=key(new Date());
  $('#upd').textContent='Actualizado el '+F({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(j.updated))+'.';
- draw();$('#days [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});
+ draw();$('#days [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});goTo();
  live();setInterval(()=>{const t=key(new Date());if(t!=today){today=t;day='';draw()}else if(!$('#q').value)list()},6e4);
 }).catch(()=>{$('#list').innerHTML='<p class="none">No se han podido cargar los partidos. Recarga la página en un momento.</p>'});
 }
