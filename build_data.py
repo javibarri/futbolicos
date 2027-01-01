@@ -1,4 +1,4 @@
-# Genera data.json con partidos.txt (horas y canales) + ESPN (resultados, goles, partidos que falten).
+# Genera standings.json (clasificaciones de ESPN) y data.json con partidos.txt (horas y canales) + ESPN (resultados, goles, partidos que falten).
 # Uso: python3 build_data.py
 # Línea de partidos.txt: fecha|liga|hora|local|visitante|canales separados por coma|extras (top, tbc, aplazado)
 # Los partidos nuevos de ESPN (próximos 16 días) se añaden solos a partidos.txt con el canal habitual de la liga.
@@ -41,7 +41,7 @@ for k,lg,a,b,tv,ex in rows:
     for x in ex:assert x in('top','tbc','aplazado'),(a,b,x);m[x]=1
     x=E.get((lg,a,b,k.strftime('%Y%m')))
     if x:
-        ek,e,c,t=x;m['id']=e['id'];st=e['status']['type']
+        ek,e,c,t=x;m['id']=e['id'];m['ia'],m['ib']=t['home']['team']['id'],t['away']['team']['id'];st=e['status']['type']
         if c.get('timeValid',True) and ek!=k:print('CAMBIO HORA',lg,a,b,'nuestra',k.strftime('%d/%m %H:%M'),'ESPN',ek.strftime('%d/%m %H:%M'))
         if st['name'] in('STATUS_POSTPONED','STATUS_CANCELED'):m['aplazado']=1
         elif st['state']=='post':
@@ -53,6 +53,17 @@ for k,lg,a,b,tv,ex in rows:
     out.append(m)
 out.sort(key=lambda m:m['k'])
 open('data.json','w',encoding='utf8').write('{"updated":"%s","matches":[\n'%now.isoformat(timespec='minutes')+',\n'.join(json.dumps(m,ensure_ascii=False,separators=(',',':')) for m in out)+'\n]}\n')
+S={}
+for lg,s in L.items():
+    if lg in('copa','supercopa'):continue
+    r=subprocess.run(['curl','-sf','--compressed','--retry','2','-m','30',f'https://site.api.espn.com/apis/v2/sports/soccer/{s}/standings'],capture_output=True)
+    try:en=json.loads(r.stdout)['children'][0]['standings']['entries']
+    except Exception:print('CLASIFICACIÓN FALLA',lg);continue
+    S[lg]=[]
+    for x in en:
+        v={y['name']:int(y.get('value') or 0) for y in x['stats']};n=x['team']['displayName']
+        S[lg].append([x['team']['id'],N.get(n,n),x.get('note',{}).get('description','')]+[v[q] for q in('points','gamesPlayed','wins','ties','losses','pointsFor','pointsAgainst')])
+if len(S)==7:open('standings.json','w',encoding='utf8').write(json.dumps({'updated':now.isoformat(timespec='minutes'),'t':S},ensure_ascii=False,separators=(',',':')).replace('"],','"],\n').replace('],[','],\n['))
 h=open('index.html',encoding='utf8').read();i=h.index('const K={};`');K=h[i+12:h.index('`.split(/[,',i)].replace('\n',',').split(',')
 falta={t for m in out for t in(m['a'],m['b'])}-{' '.join(x.split(' ')[:-3]) for x in K}
 if falta:print('SIN CAMISETA',falta)
