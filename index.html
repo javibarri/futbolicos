@@ -163,7 +163,7 @@ function table(){
  $('#tb').innerHTML=`<table><thead><tr>${a('','Posición')}<th>Equipo</th>${a('Pts','Puntos')}${a('PJ','Partidos jugados')}${a('G','Ganados',x)}${a('E','Empatados',x)}${a('P','Perdidos',x)}${a('GF','Goles a favor',x)}${a('GC','Goles en contra',x)}${a('DG','Diferencia de goles')}</tr></thead><tbody>${tr}</tbody></table><div class="leg">${[...leg].map(([t,c])=>`<span><i class="z z${c}"></i>${t}</span>`).join('')}</div>`}
 async function loadTable(){
  table();if(Date.now()-(fresh[tl]||0)<6e4)return;const l=tl;fresh[l]=Date.now();
- try{if(!T)T=(await(await fetch('standings.json')).json()).t;if(l==tl)table()}catch{}
+ try{if(!T)T=(await(await fetch('standings.json',{cache:'no-cache'})).json()).t;if(l==tl)table()}catch{}
  try{const j=await(await fetch('https://site.api.espn.com/apis/v2/sports/soccer/'+SL[l]+'/standings')).json(),nm=Object.fromEntries((T?.[l]||[]).map(x=>[x[0],x[1]]));
   const r=j.children[0].standings.entries.map(e=>{const v=Object.fromEntries(e.stats.map(s=>[s.name,s.value||0]));return[e.team.id,nm[e.team.id]||e.team.displayName,e.note?.description||'',v.points,v.gamesPlayed,v.wins,v.ties,v.losses,v.pointsFor,v.pointsAgainst]});
   if(r.length){(T??={})[l]=r;if(l==tl)table()}}catch{}}
@@ -189,7 +189,7 @@ async function live(){
    if(rs.some(x=>x.status=='fulfilled')){fails=0;wait=3e4;$('#how').textContent='Los marcadores se actualizan solos cada medio minuto mientras hay partidos; pueden llegar con algo de retraso.';list()}
    else{fails++;need.forEach(m=>delete m.once);wait=fails<3?3e4:6e5}}}
  setTimeout(live,wait)}
-fetch('data.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  data=j.matches.map(m=>{const d=new Date(m.k);return{...m,d,day:key(d)}});today=key(new Date());
  $('#upd').textContent='Actualizado el '+F({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(j.updated))+'.';
  draw();$('#days [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});
