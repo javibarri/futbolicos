@@ -38,19 +38,19 @@
 2027-01-03|segunda|18:30|Las Palmas|Tenerife|LaLiga TV Hypermotion,DAZN,TV Canaria
 2027-01-03|segunda|18:30|Oviedo|Castellón|LaLiga TV Hypermotion,DAZN,Orange TV
 2027-01-03|segunda|21:00|Mallorca|Sporting|LaLiga TV Hypermotion,DAZN,Orange TV
-2027-01-04|segunda|19:00|Leganés|Celta B|LaLiga TV Hypermotion
-2027-01-04|segunda|21:00|Eldense|Ceuta|LaLiga TV Hypermotion
-2027-01-08|segunda|20:30|Sabadell|Valladolid|LaLiga TV Hypermotion,Orange TV
-2027-01-09|segunda|14:00|Celta B|Granada|LaLiga TV Hypermotion,TVG
-2027-01-09|segunda|16:15|Albacete|Andorra|LaLiga TV Hypermotion
-2027-01-09|segunda|18:30|Mallorca|Oviedo|LaLiga TV Hypermotion,Orange TV
-2027-01-09|segunda|18:30|Almería|Las Palmas|LaLiga TV Hypermotion
-2027-01-09|segunda|21:00|Ceuta|Girona|LaLiga TV Hypermotion
-2027-01-10|segunda|14:00|Tenerife|Burgos|LaLiga TV Hypermotion
-2027-01-10|segunda|16:15|Leganés|Eibar|LaLiga TV Hypermotion
-2027-01-10|segunda|18:30|Sporting|Córdoba|LaLiga TV Hypermotion
-2027-01-10|segunda|21:00|Castellón|Cádiz|LaLiga TV Hypermotion,Orange TV
-2027-01-11|segunda|20:30|Real Sociedad B|Eldense|LaLiga TV Hypermotion
+2027-01-04|segunda|19:00|Leganés|Celta B|LaLiga TV Hypermotion,DAZN
+2027-01-04|segunda|21:00|Eldense|Ceuta|LaLiga TV Hypermotion,DAZN
+2027-01-08|segunda|20:30|Sabadell|Valladolid|LaLiga TV Hypermotion,DAZN,Orange TV
+2027-01-09|segunda|14:00|Celta B|Granada|LaLiga TV Hypermotion,DAZN,TVG
+2027-01-09|segunda|16:15|Albacete|Andorra|LaLiga TV Hypermotion,DAZN
+2027-01-09|segunda|18:30|Mallorca|Oviedo|LaLiga TV Hypermotion,DAZN,Orange TV
+2027-01-09|segunda|18:30|Almería|Las Palmas|LaLiga TV Hypermotion,DAZN
+2027-01-09|segunda|21:00|Ceuta|Girona|LaLiga TV Hypermotion,DAZN
+2027-01-10|segunda|14:00|Tenerife|Burgos|LaLiga TV Hypermotion,DAZN
+2027-01-10|segunda|16:15|Leganés|Eibar|LaLiga TV Hypermotion,DAZN
+2027-01-10|segunda|18:30|Sporting|Córdoba|LaLiga TV Hypermotion,DAZN
+2027-01-10|segunda|21:00|Castellón|Cádiz|LaLiga TV Hypermotion,DAZN,Orange TV
+2027-01-11|segunda|20:30|Real Sociedad B|Eldense|LaLiga TV Hypermotion,DAZN
 2027-01-05|copa|21:00|Rayo Majadahonda|Atlético de Madrid|Movistar Plus+|top
 2027-01-06|copa|16:30|Antequera|Real Sociedad|Movistar Plus+
 2027-01-06|copa|18:45|Athletic Club|Deportivo|Movistar Plus+
@@ -127,7 +127,7 @@
 2027-01-16|seriea|20:45|Nápoles|Fiorentina|DAZN
 2027-01-17|seriea|12:30|Lecce|Udinese|DAZN
 2027-01-17|seriea|15:00|Sassuolo|Monza|DAZN
-2027-01-17|seriea|18:30|Milan|Torino|DAZN
+2027-01-17|seriea|18:00|Milan|Torino|DAZN
 2027-01-17|seriea|20:45|Juventus|Genoa|DAZN
 2027-01-18|seriea|20:45|Venezia|Frosinone|DAZN
 2027-01-08|bundesliga|20:30|Borussia Dortmund|Mainz|DAZN
@@ -267,7 +267,7 @@
 2027-01-27|champions|21:00|Nápoles|Viking||
 2027-01-27|champions|21:00|PSG|Galatasaray||
 2027-01-27|champions|21:00|PSV|Stuttgart||
-2027-01-27|champions|21:00|Shakhtar|Real Madrid||
+2027-01-27|champions|21:00|Shakhtar|Real Madrid|M+ Liga de Campeones,Movistar Plus+,Orange TV|
 2027-01-27|champions|21:00|Slavia Praga|Aston Villa||
 2027-01-27|champions|21:00|Slovan Bratislava|Inter||
 2027-01-27|champions|21:00|Villarreal|Manchester United||
