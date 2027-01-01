@@ -1,7 +1,8 @@
 # Genera standings.json (clasificaciones de ESPN) y data.json con partidos.txt (horas y canales) + ESPN (resultados, goles, partidos que falten).
+# hitos.txt: rondas y sorteos sin partidos; quitar una ronda cuando ya estén cargados sus partidos.
 # Uso: python3 build_data.py
 # Línea de partidos.txt: fecha|liga|hora|local|visitante|canales separados por coma|extras (top, tbc, aplazado)
-# Los partidos nuevos de ESPN (próximos 16 días) se añaden solos a partidos.txt con el canal habitual de la liga.
+# Los partidos nuevos de ESPN (próximos 32 días) se añaden solos a partidos.txt con el canal habitual de la liga.
 # Imprime CAMBIO HORA cuando ESPN y partidos.txt no coinciden: hay que revisarlo a mano.
 import json,os,subprocess,datetime as D
 from zoneinfo import ZoneInfo
@@ -11,16 +12,16 @@ L={'laliga':'esp.1','segunda':'esp.2','copa':'esp.copa_del_rey','supercopa':'esp
 # Canal con el que las guías dan todos los partidos de la liga
 TV={'segunda':'LaLiga TV Hypermotion','premier':'DAZN','seriea':'DAZN','bundesliga':'DAZN','ligue1':'DAZN'}
 N=dict(x.split('=') for x in '''1. FC Union Berlin=Union Berlín;AC Milan=Milan;AEK Athens=AEK Atenas;AFC Bournemouth=Bournemouth;AJ Auxerre=Auxerre;AS Monaco=Mónaco;AS Roma=Roma;Antequera CF=Antequera;Atlético Madrid=Atlético de Madrid;Bayern Munich=Bayern;Bodo/Glimt=Bodø/Glimt;Bologna=Bolonia;Borussia Mönchengladbach=Gladbach;Brighton & Hove Albion=Brighton;CD Sabadell=Sabadell;CE Europa=Europa;Celta Vigo=Celta;Club Brugge=Brujas;Coventry City=Coventry;Eintracht Frankfurt=Eintracht;FC Andorra=Andorra;FC Augsburg=Augsburgo;FC Cologne=Colonia;FC Porto=Oporto;Fenerbahce=Fenerbahçe;Feyenoord Rotterdam=Feyenoord;Hamburg SV=Hamburgo;Internazionale=Inter;Ipswich Town=Ipswich;LASK Linz=LASK;Le Havre AC=Le Havre;Leeds United=Leeds;Lyon=Lyon;Marseille=Marsella;Napoli=Nápoles;Newcastle United=Newcastle;Nice=Niza;PSV Eindhoven=PSV;Paris FC=París FC;Paris Saint-Germain=PSG;RC Celta Fortuna=Celta B;Racing Santander=Racing;Real Betis=Betis;Real Oviedo=Oviedo;Real Sociedad II=Real Sociedad B;Real Valladolid=Valladolid;SC Freiburg=Friburgo;SC Paderborn 07=Paderborn;SV Elversberg=Elversberg;Sabah FK=Sabah;Shakhtar Donetsk=Shakhtar;Slavia Prague=Slavia Praga;Sporting Gijón=Sporting;Stade Rennais=Rennes;Strasbourg=Estrasburgo;TSG Hoffenheim=Hoffenheim;Tottenham Hotspur=Tottenham;VfB Stuttgart=Stuttgart;Viking FK=Viking'''.split(';'))
-lo,hi=now-D.timedelta(days=3),now+D.timedelta(days=16)
+lo,hi=now-D.timedelta(days=3),now+D.timedelta(days=32)
 E={}
 for lg,s in L.items():
-    for mo in sorted({x.strftime('%Y%m') for x in(lo,now,hi)}):
+    for mo in sorted({x.strftime('%Y%m') for x in(lo,now,hi,hi+D.timedelta(days=7))}):
         r=subprocess.run(['curl','-sf','--compressed','--retry','2','-m','30',f'https://site.api.espn.com/apis/site/v2/sports/soccer/{s}/scoreboard?dates={mo}&limit=300'],capture_output=True)
         if r.returncode:print('ESPN FALLA',lg,mo);continue
         for e in json.loads(r.stdout).get('events',[]):
             c=e['competitions'][0];t={x['homeAway']:x for x in c['competitors']}
             k=D.datetime.fromisoformat(e['date'].replace('Z','+00:00')).astimezone(M)
-            E[lg,*(N.get(t[h]['team']['displayName'],t[h]['team']['displayName']) for h in('home','away')),k.strftime('%Y%m')]=(k,e,c,t)
+            E.setdefault((lg,*(N.get(t[h]['team']['displayName'],t[h]['team']['displayName']) for h in('home','away'))),{})[e['id']]=(k,e,c,t)
 rows=[];lines=open('partidos.txt',encoding='utf8').read().splitlines()
 def add(l):
     p=[x.strip() for x in l.split('|')]+['']
@@ -28,10 +29,22 @@ def add(l):
     rows.append((D.datetime.fromisoformat(f'{d}T{h}').replace(tzinfo=M),lg,a,b,[t.strip() for t in tv.split(',') if t.strip()],ex.split()))
 for l in lines:
     if l.strip() and l[0]!='#':add(l)
-have={(r[1],r[2],r[3],r[0].strftime('%Y%m')) for r in rows};new=[]
-for q,(k,e,c,t) in E.items():
-    if lo<=k<=hi and q not in have:
-        new.append(f"{k:%Y-%m-%d}|{q[0]}|{k:%H:%M}|{q[1]}|{q[2]}|{TV.get(q[0],'')}|{'' if c.get('timeValid',True) else 'tbc'}");add(new[-1])
+def ficha(lg,a,b,k): # el partido de ESPN más cercano en fecha (máx. 10 días)
+    o=sorted(E.get((lg,a,b),{}).values(),key=lambda x:abs(x[0]-k))
+    return o[0] if o and abs(o[0][0]-k)<D.timedelta(days=10) else None
+# Los que estaban sin hora (tbc) toman la de ESPN en cuanto la hay, también en partidos.txt
+def linea(k,lg,a,b,tv,ex):return f"{k:%Y-%m-%d}|{lg}|{k:%H:%M}|{a}|{b}|{','.join(tv)}|{' '.join(ex)}"
+for n,(k,lg,a,b,tv,ex) in enumerate(rows):
+    x='tbc' in ex and ficha(lg,a,b,k)
+    if x and x[2].get('timeValid',True):
+        viejo=next(l for l in lines if l.startswith(f'{k:%Y-%m-%d}|{lg}|') and f'|{a}|{b}|' in l)
+        rows[n]=(x[0],lg,a,b,tv,[y for y in ex if y!='tbc']);lines[lines.index(viejo)]=linea(*rows[n]);print('HORA CONFIRMADA',linea(*rows[n]))
+open('partidos.txt','w',encoding='utf8').write('\n'.join(lines)+'\n')
+new=[]
+for (lg,a,b),evs in E.items():
+    for k,e,c,t in evs.values():
+        if lo<=k<=hi and not any(r[1:4]==(lg,a,b) and abs(r[0]-k)<D.timedelta(days=10) for r in rows):
+            new.append(linea(k,lg,a,b,[TV[lg]] if lg in TV else [],[] if c.get('timeValid',True) else ['tbc']));add(new[-1])
 if new:
     open('partidos.txt','a',encoding='utf8').write('\n'.join(new)+'\n');print('AÑADIDOS:',*new,sep='\n  ')
 out=[]
@@ -39,7 +52,7 @@ for k,lg,a,b,tv,ex in rows:
     if k<now-D.timedelta(days=7):continue
     m=dict(l=lg,k=k.isoformat(),a=a,b=b,tv=tv)
     for x in ex:assert x in('top','tbc','aplazado'),(a,b,x);m[x]=1
-    x=E.get((lg,a,b,k.strftime('%Y%m')))
+    x=ficha(lg,a,b,k)
     if x:
         ek,e,c,t=x;m['id']=e['id'];m['ia'],m['ib']=t['home']['team']['id'],t['away']['team']['id'];st=e['status']['type']
         if c.get('timeValid',True) and ek!=k:print('CAMBIO HORA',lg,a,b,'nuestra',k.strftime('%d/%m %H:%M'),'ESPN',ek.strftime('%d/%m %H:%M'))
@@ -56,7 +69,7 @@ ids={m[s]:m['i'+s] for m in out if 'ia' in m for s in'ab'}
 for m in out:
     for s in'ab':
         if 'i'+s not in m and m[s] in ids:m['i'+s]=ids[m[s]]
-open('data.json','w',encoding='utf8').write('{"updated":"%s","matches":[\n'%now.isoformat(timespec='minutes')+',\n'.join(json.dumps(m,ensure_ascii=False,separators=(',',':')) for m in out)+'\n]}\n')
+open('data.json','w',encoding='utf8').write('{"updated":"%s","hitos":%s,"matches":[\n'%(now.isoformat(timespec='minutes'),json.dumps([l.strip().split('|') for l in open('hitos.txt',encoding='utf8') if l.strip() and l[0]!='#'],ensure_ascii=False))+',\n'.join(json.dumps(m,ensure_ascii=False,separators=(',',':')) for m in out)+'\n]}\n')
 S={}
 for lg,s in L.items():
     if lg in('copa','supercopa'):continue

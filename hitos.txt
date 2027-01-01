@@ -1,0 +1,7 @@
+# Rondas y sorteos sin partidos todavía: liga|desde|hasta|título|cuándo se lee
+copa|2027-01-08|2027-01-08|Sorteo de cuartos|Viernes 8 de enero, 13:00
+copa|2027-01-12|2027-01-14|Cuartos de final|Del 12 al 14 de enero
+copa|2027-02-09|2027-02-10|Semifinales, ida|9 y 10 de febrero
+copa|2027-03-02|2027-03-03|Semifinales, vuelta|2 y 3 de marzo
+copa|2027-04-24|2027-04-24|Final en La Cartuja (Sevilla)|Sábado 24 de abril
+supercopa|2027-02-06|2027-02-06|Final|Sábado 6 de febrero, 20:00
